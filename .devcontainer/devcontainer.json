@@ -1,9 +1,10 @@
 {
-  "name": "Numpy (Python 3.13)",
+  "name": "Python-Dev",
   "build": {
     "dockerfile": "Dockerfile",
     "context": ".."
   },
+  "runArgs": ["--name", "Python-Dev"],
   "remoteUser": "vscode",
   "customizations": {
     "vscode": {

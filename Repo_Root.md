@@ -1,7 +1,7 @@
 ---
 tags: [component, Numpy]
 ---
-- Path: `/Volumes/SIAM/Github Repos/Numpy/README.md`
-- Role: Sole file in the repository; contains only "# Numpy"
-- Talks to: (none — no other components exist)
+- Path: `/` (`requirements.txt`, `hello_numpy.py`)
+- Role: Workspace mounted into the container; lists Python packages and holds project code
+- Talks to: [[DevContainer]]
 - Back: [[ARCHITECTURE]]
