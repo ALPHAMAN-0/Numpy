@@ -34,7 +34,7 @@ flowchart TD
 ## Conventions
 - Image name lowercase `python-dev`; container name `Python-Dev` (`runArgs` in `.devcontainer/devcontainer.json`)
 - Container user `vscode`; workspace mounted at `/workspaces/Numpy`
-- `/opt/venv/bin` is first on `PATH` for all shells via `ENV PATH` and `/etc/profile.d/00-venv.sh` — `.devcontainer/Dockerfile`
+- `/opt/venv/bin` is first on `PATH` everywhere: `ENV PATH` (`.devcontainer/Dockerfile`), `/etc/profile.d/zz-venv.sh` for login shells (`.devcontainer/venv-path.sh`), `remoteEnv.PATH` for VS Code (`.devcontainer/devcontainer.json`)
 - Python packages declared in `requirements.txt`, one per line, unpinned
 
 ## Where things go

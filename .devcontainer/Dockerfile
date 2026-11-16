@@ -10,11 +10,11 @@ RUN apt-get update \
 # so `pip install <anything>` works in the terminal without sudo
 ENV VIRTUAL_ENV=/opt/venv
 ENV PATH="/opt/venv/bin:${PATH}"
-RUN python -m venv /opt/venv && chown -R vscode:vscode /opt/venv \
-    # Login shells reset PATH in /etc/profile; put the venv back in front.
-    # (VS Code reads its terminal environment from a login shell.)
-    && echo 'case ":$PATH:" in *:/opt/venv/bin:*) ;; *) export PATH="/opt/venv/bin:$PATH" ;; esac' \
-       > /etc/profile.d/00-venv.sh
+RUN python -m venv /opt/venv && chown -R vscode:vscode /opt/venv
+
+# Login shells rebuild PATH (and the base image puts /usr/local/bin first);
+# keep the venv in front. VS Code reads its terminal environment from a login shell.
+COPY .devcontainer/venv-path.sh /etc/profile.d/zz-venv.sh
 
 # Bake the project's Python packages into the image
 USER vscode

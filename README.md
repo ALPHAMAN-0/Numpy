@@ -164,8 +164,9 @@ Put permanent packages in `requirements.txt` and rebuild.
 ```text
 Numpy/
 ├── .devcontainer/
-│   ├── devcontainer.json   # VS Code: container name, extensions, Python interpreter
-│   └── Dockerfile          # Image: Python 3.13, build tools, /opt/venv, requirements
+│   ├── devcontainer.json   # VS Code: container name, extensions, Python interpreter, PATH
+│   ├── Dockerfile          # Image: Python 3.13, build tools, /opt/venv, requirements
+│   └── venv-path.sh        # Keeps /opt/venv first on PATH in login shells
 ├── requirements.txt        # Python packages baked into the image (edit me)
 ├── hello_numpy.py          # Example script to check that everything works
 ├── README.md               # This guide
@@ -201,11 +202,18 @@ flowchart LR
    [`.devcontainer/Dockerfile`](.devcontainer/Dockerfile) and start a container named
    `Python-Dev`.
 2. The Dockerfile creates a Python virtual environment at `/opt/venv` owned by the
-   `vscode` user, puts it first on `PATH` (for every shell, including login shells), and
-   installs `requirements.txt` into it. That is why `pip install` works without `sudo`.
-3. Your project folder is mounted into the container, so edits on either side are the
+   `vscode` user and installs `requirements.txt` into it. That is why `pip install`
+   works without `sudo`.
+3. The venv is kept **first on `PATH`** everywhere, so `python` and `pip` always mean the
+   venv and never the image's system Python (which has no project packages):
+   - `ENV PATH` in the Dockerfile covers plain shells and `docker run`.
+   - [`.devcontainer/venv-path.sh`](.devcontainer/venv-path.sh), installed as
+     `/etc/profile.d/zz-venv.sh`, covers login shells. The base image's own profile script
+     moves `/usr/local/bin` to the front, and this one runs after it.
+   - `remoteEnv.PATH` in `devcontainer.json` covers VS Code's terminals and extensions.
+4. Your project folder is mounted into the container, so edits on either side are the
    same file.
-4. VS Code installs a small server plus the Python extensions **inside** the container.
+5. VS Code installs a small server plus the Python extensions **inside** the container.
    IntelliSense, running, debugging and notebooks all use the container's Python.
 
 ---

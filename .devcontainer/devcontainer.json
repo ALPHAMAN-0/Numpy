@@ -5,6 +5,9 @@
     "context": ".."
   },
   "runArgs": ["--name", "Python-Dev"],
+  "remoteEnv": {
+    "PATH": "/opt/venv/bin:${containerEnv:PATH}"
+  },
   "remoteUser": "vscode",
   "customizations": {
     "vscode": {

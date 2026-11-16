@@ -9,7 +9,7 @@
 ## Rules
 - Docker image name must be lowercase (`python-dev`); the container name is `Python-Dev`.
 - Permanent Python packages go in `requirements.txt`, not ad-hoc `pip install` (lost on rebuild).
-- Keep `/opt/venv/bin` first on `PATH` for login shells too (`/etc/profile.d/00-venv.sh`); VS Code reads its env from a login shell.
+- Keep `/opt/venv/bin` first on `PATH` in all three places: `ENV PATH`, `.devcontainer/venv-path.sh` (→ `/etc/profile.d/zz-venv.sh`, must sort after the base image's `00-restore-env.sh`), and `remoteEnv.PATH`. Otherwise VS Code terminals get system Python without numpy.
 - `pip` runs as the `vscode` user into `/opt/venv`; don't install into system Python.
 - Git history before `847de51` contains removed malware (`.vscode/tasks.json`, `public/fonts/*`); never restore files from those commits.
 
